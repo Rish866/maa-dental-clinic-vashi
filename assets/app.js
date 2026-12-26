@@ -1,9 +1,5 @@
-/* Reveal fallback: GSAP (gsap-scroll.js) handles animation when loaded.
-   Reduced motion -> show everything instantly. CDN failure -> IntersectionObserver. */
-if(window.__maaReducedMotion){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
-else if(!window.__maaGsap){
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 let lang='en';
 function setLang(l){lang=l;document.documentElement.lang=l==='hi'?'hi':'en';
 document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[l]});
