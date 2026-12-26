@@ -43,31 +43,17 @@ footer{background:var(--ink);color:#cfe0db;padding:64px 0 110px}footer .brand{co
 .reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
 @media(max-width:860px){nav.links{display:none}.hero{padding-top:110px}.hero-grid,.split{grid-template-columns:1fr;gap:36px}.hero-img img{height:440px}.cards,.steps{grid-template-columns:1fr}.sticky{display:flex}.fact-strip{flex-wrap:wrap}.fact{flex:1 1 40%}section{padding:60px 0}}
 
-/* Interactive 3D hero */
-.hero{background:radial-gradient(900px 520px at 85% 8%,rgba(20,117,107,.16),transparent 60%),radial-gradient(700px 460px at 8% 90%,rgba(185,138,68,.14),transparent 60%),var(--ivory)}
-.d3-wrap{position:relative}
-#dental3d{position:relative;height:600px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#175e57 0%,#0d3f3b 46%,#081f22 100%);box-shadow:0 40px 80px rgba(8,31,34,.35),inset 0 1px 0 rgba(255,255,255,.18);border:1px solid rgba(185,138,68,.45)}
-#dental3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.d3-fallback{position:absolute;inset:0}.d3-fallback img{width:100%;height:100%;object-fit:cover}
-#dental3d.d3-ready .d3-fallback{display:none}
-.d3-chip{position:absolute;z-index:3;background:rgba(255,253,249,.9);backdrop-filter:blur(10px);border:1px solid rgba(185,138,68,.5);border-radius:16px;padding:10px 16px;box-shadow:0 14px 30px rgba(0,0,0,.25);pointer-events:none;animation:d3float 5s ease-in-out infinite}
-.d3-chip b{font-family:var(--serif);font-size:1.25rem;display:block;line-height:1.1}
-.d3-chip span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.d3-chip-a{top:22px;left:22px}.d3-chip-b{bottom:64px;right:22px;animation-delay:-2.5s}
-@keyframes d3float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.d3-hint{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;background:rgba(8,31,34,.72);color:#f3e9d4;border:1px solid rgba(217,180,124,.55);padding:8px 18px;border-radius:99px;font-size:.8rem;letter-spacing:.06em;pointer-events:none;transition:opacity .4s}
-#dental3d.d3-touched .d3-hint{opacity:.85}
-.d3-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.d3-controls button{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 18px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;transition:.2s}
-.d3-controls button:hover{border-color:var(--gold);transform:translateY(-1px)}
-.d3-controls button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-@media(max-width:860px){#dental3d{height:440px}.d3-chip-b{bottom:60px}}
-@media(prefers-reduced-motion:reduce){.d3-chip{animation:none}}
 
-/* GSAP scroll animations (progressive enhancement) */
-.gsap-on .reveal{transition:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-  .btn,.card{transition:none}
-}
+/* Cinematic video hero */
+.vhero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#081f22}
+.vhero video,.vhero .vposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,31,34,.45),rgba(8,31,34,.08) 38%,rgba(8,31,34,.82) 88%)}
+.vhero .wrap{position:relative;z-index:2;width:100%;padding-top:150px;padding-bottom:64px}
+.vhero .eyebrow{color:#e7c98f}.vhero h1{max-width:11em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.vhero h1 em{color:#e7c98f}.vhero .lead{color:#e8efec;max-width:36em}
+.vhero .btn{background:#fff;color:var(--ink);border-color:#fff}.vhero .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+.vhero .fact-strip{border-color:rgba(255,255,255,.35);margin-top:52px}.vhero .fact+.fact{border-color:rgba(255,255,255,.35)}
+.vhero .fact span{color:#cfddd8}.vcredit{position:absolute;z-index:2;right:22px;top:92px;font-size:.68rem;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.editorial img{border-radius:4px}.quote{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.35;font-style:italic}
+@media(max-width:860px){.vhero .wrap{padding-bottom:110px}.vcredit{display:none}}
+@media(prefers-reduced-motion:reduce){.vhero video{display:none}}
