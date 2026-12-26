@@ -63,3 +63,11 @@ footer{background:var(--ink);color:#cfe0db;padding:64px 0 110px}footer .brand{co
 .d3-controls button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 @media(max-width:860px){#dental3d{height:440px}.d3-chip-b{bottom:60px}}
 @media(prefers-reduced-motion:reduce){.d3-chip{animation:none}}
+
+/* GSAP scroll animations (progressive enhancement) */
+.gsap-on .reveal{transition:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card{transition:none}
+}
