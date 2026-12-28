@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rish866.github.io/maa-dental-clinic-vashi/sitemap.xml
